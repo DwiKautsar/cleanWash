@@ -21,6 +21,37 @@
       <li><a href="{{ $pesananLink }}" class="{{ request()->routeIs('user.pesanan') || request()->routeIs('mitra.pesanan') || request()->routeIs('admin.dashboard') ? 'active' : '' }}">{{ $pesananLabel }}</a></li>
   </ul>
 
+  <div style="display:flex;align-items:center;gap:10px;">
+    <div class="demo-switcher" id="demoSwitcher">
+      <button type="button" class="demo-trigger" id="demoTrigger" aria-expanded="false" aria-haspopup="true">
+        <span>Demo Role</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      <div class="demo-menu" id="demoMenu" role="menu">
+        <form method="POST" action="{{ route('demo.login', 'user') }}" style="margin:0;">
+          @csrf
+          <button type="submit" class="demo-item" role="menuitem">
+            <span class="demo-item-title user">Pelanggan / User</span>
+            <span class="demo-item-sub">Pesan &amp; lacak cucian</span>
+          </button>
+        </form>
+        <form method="POST" action="{{ route('demo.login', 'mitra') }}" style="margin:0;">
+          @csrf
+          <button type="submit" class="demo-item" role="menuitem">
+            <span class="demo-item-title mitra">Mitra Laundry</span>
+            <span class="demo-item-sub">Kelola toko &amp; pesanan</span>
+          </button>
+        </form>
+        <form method="POST" action="{{ route('demo.login', 'admin') }}" style="margin:0;">
+          @csrf
+          <button type="submit" class="demo-item" role="menuitem">
+            <span class="demo-item-title admin">Panel Admin</span>
+            <span class="demo-item-sub">Verifikasi &amp; moderasi</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
   @guest
   <!-- Aksi Navbar Desktop (Guest) -->
   <div class="nav-actions" id="navActionsDesktop">
@@ -79,6 +110,7 @@
         </div>
     </div>
     @endauth
+  </div>
 
   <!-- Menu Hamburger -->
   <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
@@ -100,6 +132,24 @@
       <a href="{{ route('home') }}" class="nav-mobile-link {{ request()->routeIs('home') || request()->routeIs('user.home') ? 'active' : '' }}">Beranda</a>
       <a href="{{ route('cari-laundry') }}" class="nav-mobile-link {{ request()->routeIs('cari-laundry') || request()->routeIs('user.cari-laundry') ? 'active' : '' }}">Cari Laundry</a>
       <a href="{{ $pesananLink }}" class="nav-mobile-link {{ request()->routeIs('user.pesanan') || request()->routeIs('mitra.pesanan') || request()->routeIs('admin.dashboard') ? 'active' : '' }}">{{ $pesananLabel }}</a>
+
+      <div class="demo-mobile-box">
+          <div class="demo-mobile-label">Akses Demo Tanpa Login</div>
+          <div class="demo-mobile-grid">
+              <form method="POST" action="{{ route('demo.login', 'user') }}" style="margin:0;">
+                  @csrf
+                  <button type="submit" class="demo-mobile-btn user">User</button>
+              </form>
+              <form method="POST" action="{{ route('demo.login', 'mitra') }}" style="margin:0;">
+                  @csrf
+                  <button type="submit" class="demo-mobile-btn mitra">Mitra</button>
+              </form>
+              <form method="POST" action="{{ route('demo.login', 'admin') }}" style="margin:0;">
+                  @csrf
+                  <button type="submit" class="demo-mobile-btn admin">Admin</button>
+              </form>
+          </div>
+      </div>
 
       @guest
       <div class="nav-mobile-divider"></div>
@@ -164,5 +214,29 @@
                 toggleMobileNav();
             }
         }
+        const demoSwitcher = document.getElementById('demoSwitcher');
+        const demoMenu = document.getElementById('demoMenu');
+        const demoTrigger = document.getElementById('demoTrigger');
+        if (demoSwitcher && demoMenu && demoTrigger && !demoSwitcher.contains(e.target)) {
+            demoMenu.classList.remove('open');
+            demoTrigger.setAttribute('aria-expanded', 'false');
+        }
     });
+
+    (function () {
+        const trigger = document.getElementById('demoTrigger');
+        const menu = document.getElementById('demoMenu');
+        if (!trigger || !menu) return;
+        trigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = menu.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', String(isOpen));
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && menu.classList.contains('open')) {
+                menu.classList.remove('open');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+    })();
 </script>

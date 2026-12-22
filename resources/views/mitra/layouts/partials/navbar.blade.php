@@ -33,7 +33,17 @@
   </div>
 
   <!-- RIGHT -->
-  <div class="header-right">
+  <div class="header-right" style="display:flex;align-items:center;gap:8px;">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+      <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0;">
+        @csrf
+        <button type="submit" style="padding:6px 10px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Demo User</button>
+      </form>
+      <form action="{{ route('demo.login', 'admin') }}" method="POST" style="margin:0;">
+        @csrf
+        <button type="submit" style="padding:6px 10px;border:1px solid #fde68a;border-radius:8px;background:#fffbeb;color:#b45309;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Demo Admin</button>
+      </form>
+    </div>
     <!-- STORE DROPDOWN -->
     <div class="store-dropdown">
       <div class="store-info" id="dropdownToggle">
@@ -63,6 +73,14 @@
         <a href="{{ route('home') }}" class="dropdown-item">
           Beranda
         </a>
+        <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0;">
+          @csrf
+          <button type="submit" class="dropdown-item" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:#1d4ed8;font-weight:600;">Pindah ke User</button>
+        </form>
+        <form action="{{ route('demo.login', 'admin') }}" method="POST" style="margin:0;">
+          @csrf
+          <button type="submit" class="dropdown-item" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:#b45309;font-weight:600;">Pindah ke Admin</button>
+        </form>
         <div class="dropdown-divider"></div>
         <form action="{{ route('logout') }}" method="POST">
             @csrf

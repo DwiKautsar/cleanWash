@@ -11,6 +11,18 @@
     </div>
     <div class="header-spacer"></div>
 
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-right:10px;">
+      <a href="{{ route('home') }}" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#334155;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;">Beranda</a>
+      <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0;">
+        @csrf
+        <button type="submit" style="padding:6px 10px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Demo User</button>
+      </form>
+      <form action="{{ route('demo.login', 'mitra') }}" method="POST" style="margin:0;">
+        @csrf
+        <button type="submit" style="padding:6px 10px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Demo Mitra</button>
+      </form>
+    </div>
+
     <!-- User -->
     <div class="header-user">
       <div class="header-avatar">
