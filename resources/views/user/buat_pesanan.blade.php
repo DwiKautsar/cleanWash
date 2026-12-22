@@ -18,7 +18,7 @@
 
         {{-- Laundry Card --}}
         <div class="bp-laundry-card">
-            <img src="{{ $laundry->logo ? asset('storage/'.$laundry->logo) : asset('assets/images/laundry-placeholder.jpg') }}"
+            <img src="{{ $laundry->logo ? asset('storage/'.$laundry->logo) : asset('assets/images/moLaundry.png') }}"
                  alt="{{ $laundry->store_name }}"
                  class="bp-laundry-img">
             <div class="bp-laundry-info">

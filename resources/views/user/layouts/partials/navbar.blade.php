@@ -7,12 +7,18 @@
   </a>
 
   <!-- Menu Desktop -->
+  @php
+      $pesananLink = match (Auth::user()?->role) {
+          'mitra' => route('mitra.pesanan'),
+          'admin' => route('admin.dashboard'),
+          default => route('user.pesanan'),
+      };
+      $pesananLabel = Auth::user()?->role === 'admin' ? 'Dashboard Admin' : 'Pesanan Saya';
+  @endphp
   <ul class="nav-menu">
-      <li><a href="{{ route('user.home') }}" class="{{ request()->routeIs('user.home') ? 'active' : '' }} {{ request()->routeIs('user.home') ? 'active' : '' }}">Beranda</a></li>
-      <li><a href="{{ route('cari-laundry') }}" class="{{ request()->routeIs('cari-laundry') ? 'active' : '' }}" >Cari Laundry</a></li>
-
-      <li><a href="{{ route('user.pesanan') }}" class="{{ request()->routeIs('user.pesanan') ? 'active' : '' }}">Pesanan Saya</a></li>
-
+      <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') || request()->routeIs('user.home') ? 'active' : '' }}">Beranda</a></li>
+      <li><a href="{{ route('cari-laundry') }}" class="{{ request()->routeIs('cari-laundry') || request()->routeIs('user.cari-laundry') ? 'active' : '' }}">Cari Laundry</a></li>
+      <li><a href="{{ $pesananLink }}" class="{{ request()->routeIs('user.pesanan') || request()->routeIs('mitra.pesanan') || request()->routeIs('admin.dashboard') ? 'active' : '' }}">{{ $pesananLabel }}</a></li>
   </ul>
 
   @guest
@@ -92,8 +98,8 @@
       @endauth
 
       <a href="{{ route('home') }}" class="nav-mobile-link {{ request()->routeIs('home') || request()->routeIs('user.home') ? 'active' : '' }}">Beranda</a>
-      <a href="{{ Auth::check() ? route('user.cari-laundry') : route('cari-laundry') }}" class="nav-mobile-link {{ request()->routeIs('cari-laundry') || request()->routeIs('user.cari-laundry') ? 'active' : '' }}">Cari Laundry</a>
-      <a href="{{ route('user.pesanan') }}" class="nav-mobile-link {{ request()->routeIs('user.pesanan') ? 'active' : '' }}">Pesanan Saya</a>
+      <a href="{{ route('cari-laundry') }}" class="nav-mobile-link {{ request()->routeIs('cari-laundry') || request()->routeIs('user.cari-laundry') ? 'active' : '' }}">Cari Laundry</a>
+      <a href="{{ $pesananLink }}" class="nav-mobile-link {{ request()->routeIs('user.pesanan') || request()->routeIs('mitra.pesanan') || request()->routeIs('admin.dashboard') ? 'active' : '' }}">{{ $pesananLabel }}</a>
 
       @guest
       <div class="nav-mobile-divider"></div>

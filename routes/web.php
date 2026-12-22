@@ -42,6 +42,11 @@ Route::get('/layanan', function () {
 // AUTH
 // ======================================================
 
+Route::post('/demo-login/{role}', [AuthController::class, 'demoLogin'])
+    ->whereIn('role', ['user', 'mitra', 'admin'])
+    ->middleware('throttle:30,1')
+    ->name('demo.login');
+
 Route::middleware('guest')->group(function () {
 
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -125,39 +130,35 @@ Route::middleware(['auth', 'user'])->prefix('user')->group(function () {
             [MitraRegisterController::class, 'hasil']
         )->name('user.register.hasil');
 
-        Route::get('/register/reapply/{id}',
+        Route::get('/reapply/{id}',
             [MitraRegisterController::class, 'reapply'])
             ->name('user.register.reapply');
 
-        Route::post('/register/reapply/{id}',
+        Route::post('/reapply/{id}',
             [MitraRegisterController::class, 'updateStep1'])
             ->name('user.register.reapply.update');
 
-        Route::get('/register/reapply/step2/{id}',
+        Route::get('/reapply/step2/{id}',
             [MitraRegisterController::class, 'reapplyStep2'])
             ->name('user.register.reapply.step2');
 
-        Route::get('/register/reapply/step2/{id}',
-            [MitraRegisterController::class, 'reapplyStep2'])
-            ->name('user.register.reapply.step2');
-
-        Route::post('/register/reapply/step2/{id}',
+        Route::post('/reapply/step2/{id}',
             [MitraRegisterController::class, 'updateStep2'])
             ->name('user.register.reapply.step2.update');
 
-        Route::get('/register/reapply/step3/{id}',
+        Route::get('/reapply/step3/{id}',
             [MitraRegisterController::class, 'reapplyStep3'])
             ->name('user.register.reapply.step3');
 
-        Route::post('/register/reapply/step3/{id}',
+        Route::post('/reapply/step3/{id}',
             [MitraRegisterController::class, 'updateStep3'])
             ->name('user.register.reapply.step3.update');
 
-        Route::get('/register/reapply/step4/{id}',
+        Route::get('/reapply/step4/{id}',
             [MitraRegisterController::class, 'reapplyStep4'])
             ->name('user.register.reapply.step4');
 
-        Route::post('/register/reapply/step4/{id}',
+        Route::post('/reapply/step4/{id}',
             [MitraRegisterController::class, 'updateStep4'])
             ->name('user.register.reapply.step4.update');
 
@@ -191,9 +192,7 @@ Route::middleware(['auth', 'user'])->prefix('user')->group(function () {
         return view('user.detail_laundry', compact('laundry', 'reviews'));
     })->name('user.detail-laundry');
 
-    Route::get('/pesanan', function () {
-        return view('user.pesanan');
-    })->name('user.pesanan');
+    // Duplicate closure route removed; handled by OrderController@index below.
 
     // Route::get('/detail-pesanan', function () {
     //     return view('user.detailPesanan');

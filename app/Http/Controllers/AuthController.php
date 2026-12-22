@@ -144,6 +144,28 @@ class AuthController extends Controller
 
 
     // =====================================
+    // DEMO LOGIN (PORTFOLIO MODE)
+    // =====================================
+
+    public function demoLogin(Request $request, string $role)
+    {
+        $demoMap = [
+            'admin' => ['email' => 'admin@gmail.com', 'redirect' => route('admin.dashboard')],
+            'mitra' => ['email' => 'mitra@gmail.com', 'redirect' => route('mitra.dashboard')],
+            'user' => ['email' => 'user@gmail.com', 'redirect' => route('user.home')],
+        ];
+
+        $target = $demoMap[$role] ?? $demoMap['user'];
+        $user = User::where('email', $target['email'])->first()
+            ?? User::where('role', $role)->orderBy('id')->firstOrFail();
+
+        Auth::login($user);
+        $request->session()->regenerate();
+
+        return redirect($target['redirect']);
+    }
+
+    // =====================================
     // LOGOUT
     // =====================================
 

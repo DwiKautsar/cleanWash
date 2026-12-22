@@ -129,7 +129,7 @@
 
             <!-- Anggota 2 -->
             <div class="team-card">
-                <img src="{{ asset('assets/images/team/tsar.jpeg') }}"
+                <img src="{{ asset('assets/images/team/dwi.jpeg') }}"
                     alt="Dwi Raysah Anandifa Kautsar" class="team-avatar">
                 <h3 class="team-name">Dwi R.A Kautsar</h3>
                 <div class="team-role">Prompt Engineering</div>

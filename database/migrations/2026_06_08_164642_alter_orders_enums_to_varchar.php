@@ -10,11 +10,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Ubah kolom ENUM menjadi VARCHAR agar lebih fleksibel dan tidak mudah error (Data truncated)
-        // ketika kita menambahkan status baru di masa depan atau ketika ada ketidaksesuaian nilai.
-        DB::statement("ALTER TABLE orders MODIFY COLUMN status VARCHAR(50) DEFAULT 'masuk'");
-        DB::statement("ALTER TABLE orders MODIFY COLUMN status_bayar VARCHAR(50) DEFAULT 'belum'");
-        DB::statement("ALTER TABLE orders MODIFY COLUMN metode_bayar VARCHAR(50) DEFAULT 'cod'");
+        // Convert ENUM to VARCHAR only on MySQL; SQLite already uses string columns.
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE orders MODIFY COLUMN status VARCHAR(50) DEFAULT 'masuk'");
+            DB::statement("ALTER TABLE orders MODIFY COLUMN status_bayar VARCHAR(50) DEFAULT 'belum'");
+            DB::statement("ALTER TABLE orders MODIFY COLUMN metode_bayar VARCHAR(50) DEFAULT 'cod'");
+        }
     }
 
     /**
@@ -22,9 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        // Revert ke ENUM (harus mencantumkan semua kemungkinan value)
-        DB::statement("ALTER TABLE orders MODIFY COLUMN status ENUM('masuk','aktif','pickup','ditimbang','menunggu_pembayaran','diproses','pengantaran','selesai','gagal_pickup','dibatalkan') DEFAULT 'masuk'");
-        DB::statement("ALTER TABLE orders MODIFY COLUMN status_bayar ENUM('belum','lunas','menunggu_timbangan','menunggu_pembayaran') DEFAULT 'belum'");
-        DB::statement("ALTER TABLE orders MODIFY COLUMN metode_bayar ENUM('cod','transfer','ewallet') DEFAULT 'cod'");
+        if (DB::getDriverName() === 'mysql') {
+            DB::statement("ALTER TABLE orders MODIFY COLUMN status ENUM('masuk','aktif','pickup','ditimbang','menunggu_pembayaran','diproses','pengantaran','selesai','gagal_pickup','dibatalkan') DEFAULT 'masuk'");
+            DB::statement("ALTER TABLE orders MODIFY COLUMN status_bayar ENUM('belum','lunas','menunggu_timbangan','menunggu_pembayaran') DEFAULT 'belum'");
+            DB::statement("ALTER TABLE orders MODIFY COLUMN metode_bayar ENUM('cod','transfer','ewallet') DEFAULT 'cod'");
+        }
     }
 };

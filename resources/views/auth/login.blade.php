@@ -32,7 +32,7 @@
         <div class="panel-right">
             <div class="form-wrap">
                 <h1 class="form-title">Masuk</h1>
-                <p class="form-subtitle">Buat akun baru Anda</p>
+                <p class="form-subtitle">Masuk ke akun CleanWash Anda</p>
 
                 <form method="POST" action="{{ route('login') }}">
                     @csrf
@@ -73,6 +73,24 @@
                     @endif
 
                 </form>
+
+                <div style="margin-top:16px;padding:12px;border:1px dashed #cbd5e1;border-radius:10px;background:#f8fafc;">
+                    <p style="margin:0 0 8px;font-size:12px;font-weight:600;color:#475569;text-align:center;">Akses Cepat Demo (1 Klik)</p>
+                    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+                        <form method="POST" action="{{ route('demo.login', 'user') }}" style="margin:0;">
+                            @csrf
+                            <button type="submit" style="width:100%;padding:8px 4px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;cursor:pointer;">User</button>
+                        </form>
+                        <form method="POST" action="{{ route('demo.login', 'mitra') }}" style="margin:0;">
+                            @csrf
+                            <button type="submit" style="width:100%;padding:8px 4px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:600;cursor:pointer;">Mitra</button>
+                        </form>
+                        <form method="POST" action="{{ route('demo.login', 'admin') }}" style="margin:0;">
+                            @csrf
+                            <button type="submit" style="width:100%;padding:8px 4px;border:1px solid #fde68a;border-radius:8px;background:#fffbeb;color:#b45309;font-size:12px;font-weight:600;cursor:pointer;">Admin</button>
+                        </form>
+                    </div>
+                </div>
 
                 <p class="form-footer">
                     Belum memiliki akun?

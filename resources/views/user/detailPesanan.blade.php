@@ -141,7 +141,7 @@
                     <div class="laundry-info__img-wrap">
                         <img src="{{ $pesanan->mitraLaundry->logo
                                         ? asset('storage/'.$pesanan->mitraLaundry->logo)
-                                        : asset('assets/images/laundry-placeholder.jpg') }}"
+                                        : asset('assets/images/moLaundry.png') }}"
                              alt="{{ $pesanan->mitraLaundry->store_name }}"
                              class="laundry-info__img">
                     </div>
