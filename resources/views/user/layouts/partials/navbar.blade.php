@@ -21,7 +21,7 @@
       <li><a href="{{ $pesananLink }}" class="{{ request()->routeIs('user.pesanan') || request()->routeIs('mitra.pesanan') || request()->routeIs('admin.dashboard') ? 'active' : '' }}">{{ $pesananLabel }}</a></li>
   </ul>
 
-  <div style="display:flex;align-items:center;gap:10px;">
+  <div class="nav-right">
     <div class="demo-switcher" id="demoSwitcher">
       <button type="button" class="demo-trigger" id="demoTrigger" aria-expanded="false" aria-haspopup="true">
         <span>Demo Role</span>
@@ -77,30 +77,22 @@
         </div>
         <div class="nav-user-dropdown" id="desktopDropdown">
         @if(Auth::user()->role == 'user')
-            <button class="dropdown-item">
-                <a href="{{ route('user.profile') }}">Profil Saya</a>
-            </button>
+            <a href="{{ route('user.profile') }}" class="dropdown-item">Profil Saya</a>
         @endif
         @if(Auth::user()->role == 'mitra')
-            <button class="dropdown-item">
-                <a href="{{ route('mitra.profile') }}">Profil Saya</a>
-            </button>
+            <a href="{{ route('mitra.profile') }}" class="dropdown-item">Profil Saya</a>
         @endif
         @if(Auth::user()->role == 'user' && !\App\Models\MitraLaundry::where('user_id', Auth::id())->exists())
-        <button class="dropdown-item">
-            <a href="{{ route('user.register.step1') }}">Registrasi Mitra</a>
-        </button>
+            <a href="{{ route('user.register.step1') }}" class="dropdown-item">Registrasi Mitra</a>
         @endif
         @if(Auth::user()->role == 'user')
-            <button class="dropdown-item">
-                <a href="{{ route('user.chat') }}">Obrolan</a>
-            </button>
+            <a href="{{ route('user.chat') }}" class="dropdown-item">Obrolan</a>
         @endif
         @if(Auth::user()->role == 'admin')
-            <button class="dropdown-item"><a href="{{ route('admin.dashboard') }}">Dashboard admin</a></button>
+            <a href="{{ route('admin.dashboard') }}" class="dropdown-item">Dashboard Admin</a>
         @endif
         @if(Auth::user()->role == 'mitra')
-        <button class="dropdown-item"><a href="{{ route('mitra.dashboard') }}">Dashboard mitra</a></button>
+            <a href="{{ route('mitra.dashboard') }}" class="dropdown-item">Dashboard Mitra</a>
         @endif
         <div class="dropdown-divider"></div>
         <form action="{{ route('logout') }}" method="POST" style="margin:0; width:100%;">

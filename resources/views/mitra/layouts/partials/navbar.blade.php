@@ -33,16 +33,23 @@
   </div>
 
   <!-- RIGHT -->
-  <div class="header-right" style="display:flex;align-items:center;gap:8px;">
-    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-      <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0;">
-        @csrf
-        <button type="submit" style="padding:6px 10px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Demo User</button>
-      </form>
-      <form action="{{ route('demo.login', 'admin') }}" method="POST" style="margin:0;">
-        @csrf
-        <button type="submit" style="padding:6px 10px;border:1px solid #fde68a;border-radius:8px;background:#fffbeb;color:#b45309;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Demo Admin</button>
-      </form>
+  <div class="header-right">
+    <div class="mitra-role-switcher" id="mitraRoleSwitcher">
+      <button type="button" class="mitra-role-trigger" id="mitraRoleTrigger" aria-expanded="false" aria-haspopup="true">
+        <span>Ganti Role</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      <div class="mitra-role-menu" id="mitraRoleMenu" role="menu">
+        <a href="{{ route('home') }}" class="dropdown-item" role="menuitem">Beranda Publik</a>
+        <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0;">
+          @csrf
+          <button type="submit" class="dropdown-item mitra-role-btn user" role="menuitem">Pelanggan / User</button>
+        </form>
+        <form action="{{ route('demo.login', 'admin') }}" method="POST" style="margin:0;">
+          @csrf
+          <button type="submit" class="dropdown-item mitra-role-btn admin" role="menuitem">Panel Admin</button>
+        </form>
+      </div>
     </div>
     <!-- STORE DROPDOWN -->
     <div class="store-dropdown">
@@ -112,7 +119,31 @@
       dropdownMenu.classList.remove('active');
       chevron.classList.remove('rotate');
     }
+    const roleSwitcher = document.getElementById('mitraRoleSwitcher');
+    const roleMenu = document.getElementById('mitraRoleMenu');
+    const roleTrigger = document.getElementById('mitraRoleTrigger');
+    if (roleSwitcher && roleMenu && roleTrigger && !roleSwitcher.contains(e.target)) {
+      roleMenu.classList.remove('active');
+      roleTrigger.setAttribute('aria-expanded', 'false');
+    }
   });
+
+  (function () {
+    const trigger = document.getElementById('mitraRoleTrigger');
+    const menu = document.getElementById('mitraRoleMenu');
+    if (!trigger || !menu) return;
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = menu.classList.toggle('active');
+      trigger.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('active')) {
+        menu.classList.remove('active');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
 
   // Sidebar toggle (mobile)
   const hamburgerToggle = document.getElementById('hamburgerToggle');

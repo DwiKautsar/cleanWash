@@ -11,16 +11,22 @@
     </div>
     <div class="header-spacer"></div>
 
-    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-right:10px;">
-      <a href="{{ route('home') }}" style="padding:6px 10px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#334155;font-size:12px;font-weight:600;text-decoration:none;white-space:nowrap;">Beranda</a>
-      <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0;">
-        @csrf
-        <button type="submit" style="padding:6px 10px;border:1px solid #bfdbfe;border-radius:8px;background:#eff6ff;color:#1d4ed8;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Demo User</button>
-      </form>
-      <form action="{{ route('demo.login', 'mitra') }}" method="POST" style="margin:0;">
-        @csrf
-        <button type="submit" style="padding:6px 10px;border:1px solid #a7f3d0;border-radius:8px;background:#ecfdf5;color:#047857;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;">Demo Mitra</button>
-      </form>
+    <div class="admin-role-switcher" id="adminRoleSwitcher">
+      <button type="button" class="admin-role-trigger" id="adminRoleTrigger" aria-expanded="false" aria-haspopup="true">
+        <span>Ganti Role</span>
+        <span aria-hidden="true">▾</span>
+      </button>
+      <div class="admin-role-menu" id="adminRoleMenu" role="menu">
+        <a href="{{ route('home') }}" class="admin-role-item" role="menuitem">Beranda Publik</a>
+        <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0;">
+          @csrf
+          <button type="submit" class="admin-role-item user" role="menuitem">Pelanggan / User</button>
+        </form>
+        <form action="{{ route('demo.login', 'mitra') }}" method="POST" style="margin:0;">
+          @csrf
+          <button type="submit" class="admin-role-item mitra" role="menuitem">Mitra Laundry</button>
+        </form>
+      </div>
     </div>
 
     <!-- User -->
@@ -41,3 +47,29 @@
       </svg>
     </div>
 </header>
+
+<script>
+  (function () {
+    const switcher = document.getElementById('adminRoleSwitcher');
+    const trigger = document.getElementById('adminRoleTrigger');
+    const menu = document.getElementById('adminRoleMenu');
+    if (!switcher || !trigger || !menu) return;
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = menu.classList.toggle('open');
+      trigger.setAttribute('aria-expanded', String(open));
+    });
+    document.addEventListener('click', (e) => {
+      if (!switcher.contains(e.target)) {
+        menu.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.classList.contains('open')) {
+        menu.classList.remove('open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+  })();
+</script>

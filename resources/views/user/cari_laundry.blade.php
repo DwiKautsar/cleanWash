@@ -126,9 +126,7 @@
                 @endif
               </div>
             </div>
-            <a href="{{ route('user.detail-laundry') }}?id={{ $laundry->id }}" style="text-decoration: none;">
-              <button class="btn-detail-card">Lihat Detail →</button>
-            </a>
+            <a href="{{ route('user.detail-laundry', ['id' => $laundry->id]) }}" class="btn-detail-card">Lihat Detail</a>
           </div>
         </div>
       </div>

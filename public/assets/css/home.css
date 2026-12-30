@@ -102,14 +102,21 @@ button { cursor: pointer; font-family: inherit; }
     margin-bottom: 64px;
 }
 .hero-cta .btn-big {
-    padding: 14px 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 13px 26px;
     border-radius: var(--radius-md);
     font-size: 15px;
     font-weight: 600;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    transition: all 0.2s;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.hero-cta .btn-big:focus-visible {
+    outline: 2px solid var(--blue-primary);
+    outline-offset: 2px;
 }
 .hero-cta .btn-big.primary {
     background: var(--blue-primary);
@@ -546,10 +553,10 @@ button { cursor: pointer; font-family: inherit; }
     margin-top: 28px;
 }
 .t-nav-btn {
-    width: 40px; height: 40px;
-    border-radius: 20px;
+    width: 44px; height: 44px;
+    border-radius: 22px;
     background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
     color: #fff;
     font-size: 16px;
     display: flex;
@@ -557,15 +564,44 @@ button { cursor: pointer; font-family: inherit; }
     justify-content: center;
     transition: background 0.2s;
 }
-.t-nav-btn:hover { background: rgba(255,255,255,0.15); }
-.t-dots { display: flex; gap: 6px; align-items: center; }
+.t-nav-btn:hover { background: rgba(255,255,255,0.18); }
+.t-nav-btn:focus-visible,
+.t-dot:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+}
+.t-dots { display: flex; gap: 8px; align-items: center; }
 .t-dot {
+    border: none;
+    padding: 0;
     border-radius: 4px;
-    background: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.28);
+    cursor: pointer;
     transition: all 0.2s;
 }
-.t-dot.active { width: 22px; height: 7px; background: #fff; }
-.t-dot:not(.active) { width: 7px; height: 7px; }
+.t-dot.active { width: 22px; height: 8px; background: #fff; }
+.t-dot:not(.active) { width: 8px; height: 8px; }
+.review-feedback {
+    display: none;
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+}
+.review-feedback.success {
+    display: block;
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+}
+.review-feedback.error {
+    display: block;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
 
 /* ===== REVIEW FORM ===== */
 .section-review {

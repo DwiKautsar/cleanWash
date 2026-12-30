@@ -790,6 +790,78 @@ img { display: block; max-width: 100%; }
   flex: 1;
 }
 
+.admin-role-switcher {
+  position: relative;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.admin-role-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: var(--radius-sm);
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.admin-role-trigger:hover {
+  background: #dbeafe;
+  border-color: var(--primary);
+}
+
+.admin-role-trigger:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.admin-role-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 190px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 6px;
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 999;
+}
+
+.admin-role-menu.open {
+  display: flex;
+}
+
+.admin-role-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-dark);
+  text-align: left;
+  transition: background 0.15s;
+}
+
+.admin-role-item:hover {
+  background: var(--bg);
+}
+
+.admin-role-item.user { color: #1d4ed8; }
+.admin-role-item.mitra { color: #047857; }
+
 .header-date-range {
   display: flex;
   align-items: center;
