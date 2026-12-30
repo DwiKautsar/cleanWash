@@ -32,9 +32,11 @@ COPY docker/vercel-entrypoint.sh /usr/local/bin/vercel-entrypoint.sh
 # Normalize CRLF line endings, populate demo mitra images in public storage, link storage, and pre-migrate SQLite template
 RUN sed -i 's/\r$//' /usr/local/bin/vercel-entrypoint.sh \
     && chmod +x /usr/local/bin/vercel-entrypoint.sh \
-    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache storage/app/public/mitra/logo storage/app/public/mitra/store \
+    && mkdir -p storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache storage/app/public/mitra/logo storage/app/public/mitra/store storage/app/public/mitra/docs storage/app/public/orders \
     && cp -r public/assets/images/mitra-seed/logo/* storage/app/public/mitra/logo/ \
     && cp -r public/assets/images/mitra-seed/store/* storage/app/public/mitra/store/ \
+    && cp -r public/assets/images/mitra-seed/docs/* storage/app/public/mitra/docs/ \
+    && cp -r public/assets/images/mitra-seed/orders/* storage/app/public/orders/ \
     && chmod -R 775 storage bootstrap/cache \
     && php artisan package:discover --ansi \
     && php artisan storage:link --force \

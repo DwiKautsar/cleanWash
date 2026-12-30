@@ -107,7 +107,7 @@
                       </div>
                   </div>
                   <span class="pill orange">
-                      {{ ucfirst($mitra->verification_status) }}
+                      {{ ucfirst($mitra->status) }}
                   </span>
               </div>
               @endforeach

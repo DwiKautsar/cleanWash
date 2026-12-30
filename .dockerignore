@@ -9,6 +9,7 @@ storage/framework/cache/*
 storage/framework/sessions/*
 storage/framework/views/*
 storage/app/public/mitra/*
+storage/app/public/orders/*
 public/build
 public/hot
 database/*.sqlite*
