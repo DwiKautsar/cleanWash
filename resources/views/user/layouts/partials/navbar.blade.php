@@ -1,5 +1,3 @@
-
-
 <!-- ===== NAVBAR ===== -->
 <nav class="nav">
   <a href="{{ route('home') }}" class="nav-brand">
@@ -8,12 +6,18 @@
 
   <!-- Menu Desktop -->
   @php
-      $pesananLink = match (Auth::user()?->role) {
+      $currentRole = Auth::user()?->role;
+      $pesananLink = match ($currentRole) {
           'mitra' => route('mitra.pesanan'),
           'admin' => route('admin.dashboard'),
           default => route('user.pesanan'),
       };
-      $pesananLabel = Auth::user()?->role === 'admin' ? 'Dashboard Admin' : 'Pesanan Saya';
+      $pesananLabel = $currentRole === 'admin' ? 'Dashboard Admin' : 'Pesanan Saya';
+      $roleLabel = match ($currentRole) {
+          'admin' => 'Admin',
+          'mitra' => 'Mitra Laundry',
+          default => 'Pelanggan',
+      };
   @endphp
   <ul class="nav-menu">
       <li><a href="{{ route('home') }}" class="{{ request()->routeIs('home') || request()->routeIs('user.home') ? 'active' : '' }}">Beranda</a></li>
@@ -22,90 +26,82 @@
   </ul>
 
   <div class="nav-right">
-    <div class="demo-switcher" id="demoSwitcher">
-      <button type="button" class="demo-trigger" id="demoTrigger" aria-expanded="false" aria-haspopup="true">
-        <span>Demo Role</span>
-        <span aria-hidden="true">▾</span>
-      </button>
-      <div class="demo-menu" id="demoMenu" role="menu">
-        <form method="POST" action="{{ route('demo.login', 'user') }}" style="margin:0;">
-          @csrf
-          <button type="submit" class="demo-item" role="menuitem">
-            <span class="demo-item-title user">Pelanggan / User</span>
-            <span class="demo-item-sub">Pesan &amp; lacak cucian</span>
-          </button>
-        </form>
-        <form method="POST" action="{{ route('demo.login', 'mitra') }}" style="margin:0;">
-          @csrf
-          <button type="submit" class="demo-item" role="menuitem">
-            <span class="demo-item-title mitra">Mitra Laundry</span>
-            <span class="demo-item-sub">Kelola toko &amp; pesanan</span>
-          </button>
-        </form>
-        <form method="POST" action="{{ route('demo.login', 'admin') }}" style="margin:0;">
-          @csrf
-          <button type="submit" class="demo-item" role="menuitem">
-            <span class="demo-item-title admin">Panel Admin</span>
-            <span class="demo-item-sub">Verifikasi &amp; moderasi</span>
-          </button>
-        </form>
-      </div>
-    </div>
-
   @guest
   <!-- Aksi Navbar Desktop (Guest) -->
   <div class="nav-actions" id="navActionsDesktop">
-    <a href="/register" class="btn-ghost">Daftar</a>
-    <a href="/login" class="btn-primary">Masuk</a>
+    <a href="{{ route('register') }}" class="btn-ghost">Daftar</a>
+    <a href="{{ route('login') }}" class="btn-primary">Masuk</a>
   </div>
   @endguest
 
-    @auth
-    @php
-        $name    = Auth::user()->name;
-        $words   = explode(' ', $name);
-        $initial = count($words) >= 2
-            ? strtoupper(substr($words[0],0,1) . substr($words[1],0,1))
-            : strtoupper(substr($name,0,2));
-    @endphp
-    <!-- Aksi Navbar Desktop (Auth) -->
-    <div class="nav-user" id="navUserDesktop">
-        <div class="nav-user-avatar" id="desktopAvatar">{{ $initial }}</div>
-        <div class="nav-user-info">
-            <span class="nav-user-name">{{ Auth::user()->name }}</span>
-            <span class="nav-user-role">Pengguna Aktif</span>
-        </div>
-        <div class="nav-user-dropdown" id="desktopDropdown">
-        @if(Auth::user()->role == 'user')
-            <a href="{{ route('user.profile') }}" class="dropdown-item">Profil Saya</a>
-        @endif
-        @if(Auth::user()->role == 'mitra')
-            <a href="{{ route('mitra.profile') }}" class="dropdown-item">Profil Saya</a>
-        @endif
-        @if(Auth::user()->role == 'user' && !\App\Models\MitraLaundry::where('user_id', Auth::id())->exists())
-            <a href="{{ route('user.register.step1') }}" class="dropdown-item">Registrasi Mitra</a>
-        @endif
-        @if(Auth::user()->role == 'user')
-            <a href="{{ route('user.chat') }}" class="dropdown-item">Obrolan</a>
-        @endif
-        @if(Auth::user()->role == 'admin')
-            <a href="{{ route('admin.dashboard') }}" class="dropdown-item">Dashboard Admin</a>
-        @endif
-        @if(Auth::user()->role == 'mitra')
-            <a href="{{ route('mitra.dashboard') }}" class="dropdown-item">Dashboard Mitra</a>
-        @endif
-        <div class="dropdown-divider"></div>
-        <form action="{{ route('logout') }}" method="POST" style="margin:0; width:100%;">
-            @csrf
-            <button type="submit" class="dropdown-item danger">Keluar</button>
-        </form>
-        </div>
-    </div>
-    @endauth
+  @auth
+  @php
+      $name    = Auth::user()->name;
+      $words   = explode(' ', $name);
+      $initial = count($words) >= 2
+          ? strtoupper(substr($words[0],0,1) . substr($words[1],0,1))
+          : strtoupper(substr($name,0,2));
+  @endphp
+  <!-- Aksi Navbar Desktop (Auth) -->
+  <div class="nav-user" id="navUserDesktop">
+      <button type="button" class="nav-user-trigger" id="desktopAvatar" aria-expanded="false" aria-haspopup="true">
+          <span class="nav-user-avatar">{{ $initial }}</span>
+          <span class="nav-user-info">
+              <span class="nav-user-name">{{ Auth::user()->name }}</span>
+              <span class="nav-user-role">{{ $roleLabel }}</span>
+          </span>
+          <span class="nav-user-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="nav-user-dropdown" id="desktopDropdown" role="menu">
+          @if($currentRole == 'user')
+              <a href="{{ route('user.profile') }}" class="dropdown-item" role="menuitem">Profil Saya</a>
+              <a href="{{ route('user.chat') }}" class="dropdown-item" role="menuitem">Obrolan</a>
+              @if(!\App\Models\MitraLaundry::where('user_id', Auth::id())->exists())
+                  <a href="{{ route('user.register.step1') }}" class="dropdown-item" role="menuitem">Registrasi Mitra</a>
+              @endif
+          @elseif($currentRole == 'mitra')
+              <a href="{{ route('mitra.profile') }}" class="dropdown-item" role="menuitem">Profil Saya</a>
+              <a href="{{ route('mitra.dashboard') }}" class="dropdown-item" role="menuitem">Dashboard Mitra</a>
+          @elseif($currentRole == 'admin')
+              <a href="{{ route('admin.dashboard') }}" class="dropdown-item" role="menuitem">Dashboard Admin</a>
+          @endif
+
+          <div class="dropdown-divider"></div>
+          <div class="dropdown-section-label">Ganti Role</div>
+          <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0; width:100%;">
+              @csrf
+              <button type="submit" class="dropdown-item dropdown-role-item {{ $currentRole === 'user' ? 'is-active' : '' }}" role="menuitem">
+                  <span>Pelanggan / User</span>
+                  @if($currentRole === 'user')<span class="role-active-badge">Aktif</span>@endif
+              </button>
+          </form>
+          <form action="{{ route('demo.login', 'mitra') }}" method="POST" style="margin:0; width:100%;">
+              @csrf
+              <button type="submit" class="dropdown-item dropdown-role-item {{ $currentRole === 'mitra' ? 'is-active' : '' }}" role="menuitem">
+                  <span>Mitra Laundry</span>
+                  @if($currentRole === 'mitra')<span class="role-active-badge">Aktif</span>@endif
+              </button>
+          </form>
+          <form action="{{ route('demo.login', 'admin') }}" method="POST" style="margin:0; width:100%;">
+              @csrf
+              <button type="submit" class="dropdown-item dropdown-role-item {{ $currentRole === 'admin' ? 'is-active' : '' }}" role="menuitem">
+                  <span>Admin</span>
+                  @if($currentRole === 'admin')<span class="role-active-badge">Aktif</span>@endif
+              </button>
+          </form>
+
+          <div class="dropdown-divider"></div>
+          <form action="{{ route('logout') }}" method="POST" style="margin:0; width:100%;">
+              @csrf
+              <button type="submit" class="dropdown-item danger" role="menuitem">Keluar</button>
+          </form>
+      </div>
+  </div>
+  @endauth
   </div>
 
   <!-- Menu Hamburger -->
-  <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
+  <button type="button" class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMobileNav()">
     <span></span><span></span><span></span>
   </button>
 
@@ -116,7 +112,7 @@
           <div class="nav-mobile-avatar">{{ $initial ?? '?' }}</div>
           <div>
               <div class="nav-mobile-name">{{ Auth::user()->name }}</div>
-              <div class="nav-mobile-role">Pengguna Aktif</div>
+              <div class="nav-mobile-role">{{ $roleLabel }}</div>
           </div>
       </div>
       @endauth
@@ -125,52 +121,38 @@
       <a href="{{ route('cari-laundry') }}" class="nav-mobile-link {{ request()->routeIs('cari-laundry') || request()->routeIs('user.cari-laundry') ? 'active' : '' }}">Cari Laundry</a>
       <a href="{{ $pesananLink }}" class="nav-mobile-link {{ request()->routeIs('user.pesanan') || request()->routeIs('mitra.pesanan') || request()->routeIs('admin.dashboard') ? 'active' : '' }}">{{ $pesananLabel }}</a>
 
+      @auth
+      <div class="nav-mobile-divider"></div>
+      @if($currentRole == 'mitra')
+      <a href="{{ route('mitra.profile') }}" class="nav-mobile-link">Profil Saya</a>
+      <a href="{{ route('mitra.dashboard') }}" class="nav-mobile-link">Dashboard Mitra</a>
+      @elseif($currentRole == 'admin')
+      <a href="{{ route('admin.dashboard') }}" class="nav-mobile-link">Dashboard Admin</a>
+      @else
+      <a href="{{ route('user.profile') }}" class="nav-mobile-link">Profil Saya</a>
+      <a href="{{ route('user.chat') }}" class="nav-mobile-link">Obrolan</a>
+      @if(!\App\Models\MitraLaundry::where('user_id', Auth::id())->exists())
+      <a href="{{ route('user.register.step1') }}" class="nav-mobile-link">Registrasi Mitra</a>
+      @endif
+      @endif
+
       <div class="demo-mobile-box">
-          <div class="demo-mobile-label">Akses Demo Tanpa Login</div>
+          <div class="demo-mobile-label">Ganti Role</div>
           <div class="demo-mobile-grid">
               <form method="POST" action="{{ route('demo.login', 'user') }}" style="margin:0;">
                   @csrf
-                  <button type="submit" class="demo-mobile-btn user">User</button>
+                  <button type="submit" class="demo-mobile-btn user {{ $currentRole === 'user' ? 'is-active' : '' }}">User</button>
               </form>
               <form method="POST" action="{{ route('demo.login', 'mitra') }}" style="margin:0;">
                   @csrf
-                  <button type="submit" class="demo-mobile-btn mitra">Mitra</button>
+                  <button type="submit" class="demo-mobile-btn mitra {{ $currentRole === 'mitra' ? 'is-active' : '' }}">Mitra</button>
               </form>
               <form method="POST" action="{{ route('demo.login', 'admin') }}" style="margin:0;">
                   @csrf
-                  <button type="submit" class="demo-mobile-btn admin">Admin</button>
+                  <button type="submit" class="demo-mobile-btn admin {{ $currentRole === 'admin' ? 'is-active' : '' }}">Admin</button>
               </form>
           </div>
       </div>
-
-      @guest
-      <div class="nav-mobile-divider"></div>
-      <a href="/register" class="nav-mobile-link" style="text-align: center;">Daftar</a>
-      <a href="/login" class="nav-mobile-link" style="text-align: center; color: var(--blue-primary); font-weight: 600;">Masuk</a>
-      @endguest
-
-      @auth
-      <div class="nav-mobile-divider"></div>
-      @if(Auth::user()->role == 'mitra')
-      <a href="{{ route('mitra.profile') }}" class="nav-mobile-link">Profil Saya</a>
-      @else
-      <a href="{{ route('user.profile') }}" class="nav-mobile-link">Profil Saya</a>
-      @endif
-      @if(Auth::user()->role != 'mitra')
-      <a href="{{ route('user.chat') }}" class="nav-mobile-link">Obrolan</a>
-      @endif
-
-      @if(Auth::user()->role == 'user' && !\App\Models\MitraLaundry::where('user_id', Auth::id())->exists())
-      <a href="{{ route('user.register.step1') }}" class="nav-mobile-link">Registrasi Mitra</a>
-      @endif
-
-      @if(Auth::user()->role == 'admin')
-      <a href="{{ route('admin.dashboard') }}" class="nav-mobile-link">Dashboard admin</a>
-      @endif
-
-      @if(Auth::user()->role == 'mitra')
-      <a href="{{ route('mitra.dashboard') }}" class="nav-mobile-link">Dashboard mitra</a>
-      @endif
 
       <div class="nav-mobile-divider"></div>
       <form action="{{ route('logout') }}" method="POST" style="margin:0;">
@@ -178,6 +160,12 @@
           <button type="submit" class="nav-mobile-logout">Keluar</button>
       </form>
       @endauth
+
+      @guest
+      <div class="nav-mobile-divider"></div>
+      <a href="{{ route('register') }}" class="nav-mobile-link" style="text-align: center;">Daftar</a>
+      <a href="{{ route('login') }}" class="nav-mobile-link" style="text-align: center; color: var(--blue-primary); font-weight: 600;">Masuk</a>
+      @endguest
   </div>
 </nav>
 
@@ -206,29 +194,5 @@
                 toggleMobileNav();
             }
         }
-        const demoSwitcher = document.getElementById('demoSwitcher');
-        const demoMenu = document.getElementById('demoMenu');
-        const demoTrigger = document.getElementById('demoTrigger');
-        if (demoSwitcher && demoMenu && demoTrigger && !demoSwitcher.contains(e.target)) {
-            demoMenu.classList.remove('open');
-            demoTrigger.setAttribute('aria-expanded', 'false');
-        }
     });
-
-    (function () {
-        const trigger = document.getElementById('demoTrigger');
-        const menu = document.getElementById('demoMenu');
-        if (!trigger || !menu) return;
-        trigger.addEventListener('click', (e) => {
-            e.stopPropagation();
-            const isOpen = menu.classList.toggle('open');
-            trigger.setAttribute('aria-expanded', String(isOpen));
-        });
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && menu.classList.contains('open')) {
-                menu.classList.remove('open');
-                trigger.setAttribute('aria-expanded', 'false');
-            }
-        });
-    })();
 </script>

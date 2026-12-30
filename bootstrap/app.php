@@ -14,6 +14,10 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
 
+        $middleware->web(append: [
+            \App\Http\Middleware\AutoDemoCustomerMiddleware::class,
+        ]);
+
         $middleware->alias([
             'user' => \App\Http\Middleware\UserMiddleware::class,
             'mitra' => \App\Http\Middleware\MitraMiddleware::class,

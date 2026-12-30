@@ -34,23 +34,6 @@
 
   <!-- RIGHT -->
   <div class="header-right">
-    <div class="mitra-role-switcher" id="mitraRoleSwitcher">
-      <button type="button" class="mitra-role-trigger" id="mitraRoleTrigger" aria-expanded="false" aria-haspopup="true">
-        <span>Ganti Role</span>
-        <span aria-hidden="true">▾</span>
-      </button>
-      <div class="mitra-role-menu" id="mitraRoleMenu" role="menu">
-        <a href="{{ route('home') }}" class="dropdown-item" role="menuitem">Beranda Publik</a>
-        <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0;">
-          @csrf
-          <button type="submit" class="dropdown-item mitra-role-btn user" role="menuitem">Pelanggan / User</button>
-        </form>
-        <form action="{{ route('demo.login', 'admin') }}" method="POST" style="margin:0;">
-          @csrf
-          <button type="submit" class="dropdown-item mitra-role-btn admin" role="menuitem">Panel Admin</button>
-        </form>
-      </div>
-    </div>
     <!-- STORE DROPDOWN -->
     <div class="store-dropdown">
       <div class="store-info" id="dropdownToggle">
@@ -80,13 +63,22 @@
         <a href="{{ route('home') }}" class="dropdown-item">
           Beranda
         </a>
+        <div class="dropdown-divider"></div>
+        <div class="dropdown-section-label">Ganti Role</div>
         <form action="{{ route('demo.login', 'user') }}" method="POST" style="margin:0;">
           @csrf
-          <button type="submit" class="dropdown-item" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:#1d4ed8;font-weight:600;">Pindah ke User</button>
+          <button type="submit" class="dropdown-item dropdown-role-btn">Pelanggan / User</button>
+        </form>
+        <form action="{{ route('demo.login', 'mitra') }}" method="POST" style="margin:0;">
+          @csrf
+          <button type="submit" class="dropdown-item dropdown-role-btn is-active">
+            <span>Mitra Laundry</span>
+            <span class="role-active-badge">Aktif</span>
+          </button>
         </form>
         <form action="{{ route('demo.login', 'admin') }}" method="POST" style="margin:0;">
           @csrf
-          <button type="submit" class="dropdown-item" style="width:100%;text-align:left;background:none;border:none;cursor:pointer;color:#b45309;font-weight:600;">Pindah ke Admin</button>
+          <button type="submit" class="dropdown-item dropdown-role-btn">Admin</button>
         </form>
         <div class="dropdown-divider"></div>
         <form action="{{ route('logout') }}" method="POST">
@@ -119,31 +111,14 @@
       dropdownMenu.classList.remove('active');
       chevron.classList.remove('rotate');
     }
-    const roleSwitcher = document.getElementById('mitraRoleSwitcher');
-    const roleMenu = document.getElementById('mitraRoleMenu');
-    const roleTrigger = document.getElementById('mitraRoleTrigger');
-    if (roleSwitcher && roleMenu && roleTrigger && !roleSwitcher.contains(e.target)) {
-      roleMenu.classList.remove('active');
-      roleTrigger.setAttribute('aria-expanded', 'false');
-    }
   });
 
-  (function () {
-    const trigger = document.getElementById('mitraRoleTrigger');
-    const menu = document.getElementById('mitraRoleMenu');
-    if (!trigger || !menu) return;
-    trigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const open = menu.classList.toggle('active');
-      trigger.setAttribute('aria-expanded', String(open));
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && menu.classList.contains('active')) {
-        menu.classList.remove('active');
-        trigger.setAttribute('aria-expanded', 'false');
-      }
-    });
-  })();
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && dropdownMenu.classList.contains('active')) {
+      dropdownMenu.classList.remove('active');
+      chevron.classList.remove('rotate');
+    }
+  });
 
   // Sidebar toggle (mobile)
   const hamburgerToggle = document.getElementById('hamburgerToggle');

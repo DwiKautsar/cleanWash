@@ -78,6 +78,7 @@ class AuthController extends Controller
         // =========================
 
         Auth::login($user);
+        $request->session()->forget('demo_logged_out');
 
 
         // =========================
@@ -106,6 +107,7 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
 
             $request->session()->regenerate();
+            $request->session()->forget('demo_logged_out');
 
             // =========================
             // ADMIN
@@ -161,6 +163,7 @@ class AuthController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+        $request->session()->forget('demo_logged_out');
 
         return redirect($target['redirect']);
     }
@@ -177,6 +180,8 @@ class AuthController extends Controller
         $request->session()->invalidate();
 
         $request->session()->regenerateToken();
+
+        $request->session()->put('demo_logged_out', true);
 
         return redirect()->route('home');
     }
